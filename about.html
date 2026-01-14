@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Watchify | About Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">WATCHIFY</div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a class="active" href="./about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./faqs.html">FAQs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section">
+  <div class="about-box">
+
+    <!-- LEFT -->
+    <div class="about-text">
+      <p class="small-title">SINCE 2025</p>
+      <h1>OUR <span>HERITAGE</span></h1>
+
+      <p>
+        Watchify is a symbol of precision and luxury.  
+        We bring modern technology and classic watchmaking together.
+      </p>
+
+      <p>
+        Our goal is to give customers a premium online shopping
+        experience with trusted and authentic timepieces.
+      </p>
+
+      <div class="about-numbers">
+        <div>
+          <h2>100%</h2>
+          <p>Authentic</p>
+        </div>
+        <div>
+          <h2>24/7</h2>
+          <p>Support</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="team-box">
+      <h3>THE CREATORS</h3>
+
+      <div class="team-member">
+        <h4>Alisha Amir</h4>
+        <p>Project Leader</p>
+      </div>
+
+      <div class="team-member">
+        <h4>Hussaina Fakhri</h4>
+        <p>Development</p>
+      </div>
+
+      <div class="team-member">
+        <h4>Ayesha Saeed</h4>
+        <p>Design Strategy</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER  ===== -->
+<footer class="footer">
+  <p>
+    Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed
+  </p>
+  <p>DHA Suffa University - Department of Computer Science</p>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const links = document.getElementById("navLinks");
+
+toggle.onclick = () => {
+  links.classList.toggle("show");
+};
+</script>
+
+</body>
+</html>

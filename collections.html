@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watchify | Collections</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">WATCHIFY</div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="#">Collections</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./faqs.html">FAQs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== COLLECTIONS HEADER ===== -->
+<section class="collections-hero">
+  <p class="small-title">CURATED SELECTION</p>
+  <h1>OUR <span>COLLECTIONS</span></h1>
+</section>
+
+<!-- ===== FILTER BUTTONS ===== -->
+<div class="filters">
+  <button class="active" data-filter="All">ALL</button>
+  <button data-filter="Luxury">LUXURY</button>
+  <button data-filter="Chronograph">CHRONOGRAPH</button>
+  <button data-filter="Automatic">AUTOMATIC</button>
+</div>
+
+<!-- ===== PRODUCTS GRID ===== -->
+<section class="products" id="products"></section>
+
+<!-- ===== FOOTER (SAME) ===== -->
+<footer class="footer">
+  <p>Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed</p>
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+/* TOGGLE MENU */
+const toggle = document.getElementById("menuToggle");
+const links = document.getElementById("navLinks");
+
+toggle.onclick = () => {
+  links.classList.toggle("show");
+};
+
+/* PRODUCTS DATA */
+const products = [
+  { name: "Sveston Phantom", category: "Luxury", price: "15,500", img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500" },
+  { name: "Ocean Master", category: "Automatic", price: "28,000", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" },
+  { name: "Golden Heritage", category: "Luxury", price: "42,000", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500" },
+  { name: "Speed-Dial Pro", category: "Chronograph", price: "12,900", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" },
+  { name: "Night Walker", category: "Automatic", price: "19,500", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500" },
+  { name: "Titanium Sport", category: "Chronograph", price: "24,000", img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500" }
+];
+
+const productBox = document.getElementById("products");
+
+/* SHOW PRODUCTS */
+function showProducts(filter) {
+  productBox.innerHTML = "";
+
+  products.forEach(p => {
+    if (filter === "All" || p.category === filter) {
+      productBox.innerHTML += `
+        <a href="#" class="card">
+          <span class="tag">${p.category}</span>
+          <img src="${p.img}">
+          <h3>${p.name}</h3>
+          <p class="price">Rs. ${p.price}</p>
+          <button>Add to Bag</button>
+        </a>
+      `;
+    }
+  });
+}
+
+showProducts("All");
+
+/* FILTER CLICK */
+document.querySelectorAll(".filters button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelector(".filters .active").classList.remove("active");
+    btn.classList.add("active");
+    showProducts(btn.dataset.filter);
+  };
+});
+</script>
+
+</body>
+</html>

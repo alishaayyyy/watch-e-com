@@ -1,0 +1,77 @@
+.contact-section {
+  min-height: 100vh;
+  padding-top: 120px;
+  background:
+    linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+    url("https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1600")
+    center/cover no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.contact-section {
+  padding-bottom: 100px;
+}
+
+.contact-box {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid #333;
+  padding: 50px;
+  text-align: center;
+}
+
+.contact-box h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 3rem;
+}
+
+.contact-box span {
+  color: #D4AF37;
+}
+
+.contact-text {
+  opacity: 0.8;
+  margin: 15px 0 40px;
+}
+
+/* FORM */
+form input,
+form textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  color: white;
+  padding: 12px 5px;
+  margin-bottom: 25px;
+  outline: none;
+}
+
+form textarea {
+  resize: none;
+  height: 100px;
+}
+
+form button {
+  background: #D4AF37;
+  color: black;
+  border: none;
+  padding: 15px;
+  width: 100%;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button.sending {
+  background: black;
+  color: #D4AF37;
+}
+
+#formMsg {
+  margin-top: 20px;
+  color: #D4AF37;
+}

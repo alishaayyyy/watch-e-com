@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchify | Timeless Luxury</title>
+
+    <!--------Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">WATCHIFY</div>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a class="active" href="./index.html">Home</a></li>
+            <li><a href="./collections.html">Collections</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./faqs.html">FAQs</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">FALL 2025 COLLECTION</p>
+
+        <h1>
+            TIMELESS <br>
+            <span>LUXURY</span>
+        </h1>
+
+        <p class="desc">
+            Experience the fusion of craftsmanship and modern aesthetics.
+        </p>
+
+        <div class="buttons">
+            <a href="./collections.html" class="btn gold">EXPLORE VARIETY</a>
+            <a href="./about.html" class="btn outline">OUR STORY</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <p>
+        Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed
+    </p>
+    <p>DHA Suffa University - Department of Computer Science</p>
+</footer>
+
+<!-- ========== JS ========== -->
+<script>
+    const toggle = document.getElementById("menuToggle");
+    const links = document.getElementById("navLinks");
+
+    toggle.onclick = () => {
+        links.classList.toggle("show");
+    };
+</script>
+
+</body>
+</html>

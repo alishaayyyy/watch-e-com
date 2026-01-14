@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Watchify | FAQs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="faqs.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">WATCHIFY</div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="active" href="#">FAQs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+
+  <div class="faq-container">
+
+    <p class="small-title">HELP CENTER</p>
+    <h1>FREQUENTLY ASKED <span>QUESTIONS</span></h1>
+    <p class="faq-text">
+      Got a question about our watches or services? Find answers below or reach out via our Contact page.
+    </p>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question">Q1: What payment methods are accepted?</button>
+        <div class="faq-answer">
+          <p>We accept credit cards, debit cards, and cash on delivery for local orders.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Q2: Do you ship internationally?</button>
+        <div class="faq-answer">
+          <p>Currently we deliver only within Pakistan. International shipping will be available soon.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Q3: What is your return policy?</button>
+        <div class="faq-answer">
+          <p>You can return the product within 7 days if it is unused and in original condition.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Q4: How can I contact support?</button>
+        <div class="faq-answer">
+          <p>You can contact us through the Contact page or email us at support@watchify.com</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Q5: Are the watches authentic?</button>
+        <div class="faq-answer">
+          <p>Yes, all watches sold on Watchify are 100% original and verified.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>
+    Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed
+  </p>
+  <p>DHA Suffa University - Department of Computer Science</p>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const links = document.getElementById("navLinks");
+toggle.onclick = () => links.classList.toggle("show");
+</script>
+
+<script>
+  const faqs = document.querySelectorAll(".faq-item");
+
+faqs.forEach(item => {
+  const btn = item.querySelector(".faq-question");
+
+  btn.addEventListener("click", () => {
+    item.classList.toggle("active");
+  });
+});
+
+</script>
+
+</body>
+</html>

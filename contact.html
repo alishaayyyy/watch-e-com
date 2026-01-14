@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Watchify | Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">WATCHIFY</div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="active" href="./contact.html">Contact</a></li>
+      <li><a href="./faqs.html">FAQs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="contact-section">
+  <div class="contact-box">
+
+    <p class="small-title">24/7 SUPPORT</p>
+    <h1>GET IN <span>TOUCH</span></h1>
+    <p class="contact-text">
+      Have a question about a timepiece? Our team at DHA Suffa University is ready to assist.
+    </p>
+
+    <form id="contactForm">
+
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <textarea id="message" placeholder="How can we help?" required></textarea>
+
+      <button type="submit" id="sendBtn">SEND MESSAGE</button>
+
+    </form>
+
+    <p id="formMsg"></p>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>
+    Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed
+  </p>
+  <p>DHA Suffa University - Department of Computer Science</p>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const links = document.getElementById("navLinks");
+toggle.onclick = () => links.classList.toggle("show");
+</script>
+
+<script>
+
+  const form = document.getElementById("contactForm");
+const btn = document.getElementById("sendBtn");
+const msg = document.getElementById("formMsg");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (name.length < 3) {
+    alert("Name must be at least 3 characters");
+    return;
+  }
+
+  if (!email.includes("@") || !email.includes(".")) {
+    alert("Enter a valid email");
+    return;
+  }
+
+  if (message.length < 10) {
+    alert("Message must be at least 10 characters");
+    return;
+  }
+
+  const data = {
+    name,
+    email,
+    message,
+    date: new Date().toLocaleString()
+  };
+
+  let messages = JSON.parse(localStorage.getItem("watchifyMessages")) || [];
+  messages.push(data);
+  localStorage.setItem("watchifyMessages", JSON.stringify(messages));
+
+  btn.classList.add("sending");
+  btn.innerText = "MESSAGE SENT";
+
+  msg.innerText = "Thank you! We will contact you soon.";
+
+  setTimeout(() => {
+    btn.classList.remove("sending");
+    btn.innerText = "SEND MESSAGE";
+    form.reset();
+  }, 2000);
+});
+
+</script>
+</body>
+</html>
